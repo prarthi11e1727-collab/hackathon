@@ -1,0 +1,16 @@
+Category,Optimization,Impact,Difficulty
+Document Processing,Clean and preprocess documents before chunking,High,Low
+Document Processing,Implement parallel document processing,Medium,Medium
+Document Processing,Cache processed documents to avoid reprocessing,High,Low
+Chunking Strategy,Use overlapping chunks (50-100 tokens),High,Low
+Chunking Strategy,Implement semantic chunking for better context,High,High
+Chunking Strategy,Optimize chunk size based on document type,Medium,Medium
+Embedding & Retrieval,Use hybrid retrieval (dense + sparse),High,High
+Embedding & Retrieval,Implement reranking for better relevance,High,High
+Embedding & Retrieval,Add metadata filtering for precise retrieval,Medium,Medium
+Generation Quality,Use prompt engineering templates,High,Medium
+Generation Quality,Implement source citation and confidence scores,Medium,Low
+Generation Quality,Add context compression to reduce noise,High,High
+System Performance,Implement caching for repeated queries,High,Medium
+System Performance,Use async processing for better throughput,Medium,High
+System Performance,Monitor and optimize vector database performance,Medium,Medium

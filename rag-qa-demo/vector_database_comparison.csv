@@ -1,0 +1,7 @@
+Database,Type,Best For,Deployment,Scalability,Ease of Use,Cost,GPU Support,Metadata Filtering,Production Ready
+FAISS,Library,"High-performance research, GPU acceleration",Local only,High,Medium,Free,Yes,Basic,Research
+ChromaDB,Embedded,"Rapid prototyping, simple deployment",Local/Cloud,Medium,High,Free,No,Yes,Prototype
+Weaviate,Standalone,"Semantic search, knowledge graphs",Self-hosted/Cloud,High,Medium,Free/Paid,Limited,Advanced,Yes
+Qdrant,Standalone,"Real-time updates, high availability",Self-hosted/Cloud,High,Medium,Free/Paid,Limited,Advanced,Yes
+Milvus,Standalone,Large-scale distributed systems,Self-hosted/Cloud,Very High,Medium,Free/Paid,Yes,Advanced,Yes
+Pinecone,Cloud Service,"Enterprise, managed service",Cloud only,Very High,High,Paid,Yes,Advanced,Yes

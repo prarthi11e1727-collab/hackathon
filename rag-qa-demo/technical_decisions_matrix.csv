@@ -1,0 +1,8 @@
+Decision_Area,Recommended_Choice,Alternative_Options,Key_Considerations
+Document Parsing,PyMuPDF (fitz),"pdfplumber, Unstructured","Text quality, table support, performance"
+Text Chunking,Recursive Character Splitting (500-1000 tokens),"Fixed-size, Semantic chunking","Context preservation, retrieval accuracy"
+Embedding Model,OpenAI text-embedding-ada-002,"SentenceTransformers, Cohere","Cost, latency, accuracy trade-offs"
+Vector Database,ChromaDB (prototype) → Qdrant (production),"FAISS, Weaviate, Pinecone","Scalability, ease of use, production readiness"
+LLM Provider,GPT-4 (API) or local Llama-2,"Claude, Mistral, local models","Cost, latency, accuracy, privacy"
+UI Framework,Streamlit,"Gradio, Flask, FastAPI","Development speed, customization needs"
+Deployment,Docker + Cloud (AWS/GCP),"Local server, Streamlit Cloud","Scalability, cost, maintenance"

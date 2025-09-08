@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🤖 RAG Document Q&A System - Interactive Demo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="header-title">
+                    <h1>🤖 RAG Document Q&A System</h1>
+                    <p class="header-subtitle">Interactive Demo - Retrieval-Augmented Generation in Action</p>
+                </div>
+                <div class="status-indicators">
+                    <div class="status status--success">
+                        <span class="status-indicator"></span>
+                        System Ready
+                    </div>
+                    <div class="system-model">
+                        <span class="model-info">GPT-4 + ChromaDB</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Layout -->
+    <div class="main-layout">
+        <!-- Left Sidebar - Document Management -->
+        <aside class="sidebar sidebar--left">
+            <div class="sidebar-header">
+                <h3>📁 Document Library</h3>
+                <button class="btn btn--sm btn--outline" id="clearDocuments">Clear All</button>
+            </div>
+
+            <div class="upload-area" id="uploadArea">
+                <div class="upload-content">
+                    <div class="upload-icon">📄</div>
+                    <p>Drop files here or <span class="upload-link">browse</span></p>
+                    <small>PDF, TXT, MD files supported</small>
+                </div>
+                <input type="file" id="fileInput" accept=".pdf,.txt,.md" multiple style="display: none;">
+            </div>
+
+            <div class="document-list" id="documentList">
+                <!-- Documents will be populated here -->
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Question Input Section -->
+            <section class="question-section">
+                <div class="question-input-container">
+                    <textarea 
+                        id="questionInput" 
+                        class="question-input" 
+                        placeholder="Ask a question about your documents..."
+                        rows="3"
+                    ></textarea>
+                    <button class="btn btn--primary ask-btn" id="askButton">
+                        <span class="btn-text">Ask Question</span>
+                        <span class="btn-loading hidden">
+                            <span class="loading-spinner"></span>
+                            Processing...
+                        </span>
+                    </button>
+                </div>
+                
+                <div class="example-questions" id="exampleQuestions">
+                    <h4>💡 Example Questions</h4>
+                    <div class="question-chips" id="questionChips">
+                        <!-- Example questions will be populated here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Answer Display Section -->
+            <section class="answer-section" id="answerSection">
+                <div class="answer-container" id="answerContainer">
+                    <div class="welcome-message">
+                        <h3>Welcome to the RAG Demo!</h3>
+                        <p>Select a document from the library and ask questions to see the Retrieval-Augmented Generation system in action.</p>
+                        <div class="demo-features">
+                            <div class="feature-item">
+                                <span class="feature-icon">🔍</span>
+                                <span>Semantic Search</span>
+                            </div>
+                            <div class="feature-item">
+                                <span class="feature-icon">📊</span>
+                                <span>Source Citations</span>
+                            </div>
+                            <div class="feature-item">
+                                <span class="feature-icon">⚡</span>
+                                <span>Real-time Processing</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Chat History -->
+            <section class="history-section" id="historySection">
+                <div class="history-header">
+                    <h4>📝 Chat History</h4>
+                    <button class="btn btn--sm btn--outline" id="clearHistory">Clear History</button>
+                </div>
+                <div class="history-list" id="historyList">
+                    <p class="history-empty">No questions asked yet. Start by selecting a document and asking a question!</p>
+                </div>
+            </section>
+        </main>
+
+        <!-- Right Sidebar - System Info -->
+        <aside class="sidebar sidebar--right">
+            <div class="sidebar-header">
+                <h3>⚙️ System Info</h3>
+            </div>
+
+            <!-- Live System Stats -->
+            <div class="stats-section">
+                <h4>📊 Live Stats</h4>
+                <div class="stat-item">
+                    <span class="stat-label">Documents:</span>
+                    <span class="stat-value" id="statDocuments">4</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Text Chunks:</span>
+                    <span class="stat-value" id="statChunks">24</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Avg Chunk Size:</span>
+                    <span class="stat-value" id="statChunkSize">150 tokens</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Embedding Model:</span>
+                    <span class="stat-value" id="statEmbedding">OpenAI Ada-002</span>
+                </div>
+            </div>
+
+            <!-- RAG Pipeline Visualization -->
+            <div class="pipeline-section">
+                <h4>🔄 RAG Pipeline</h4>
+                <div class="pipeline-steps" id="pipelineSteps">
+                    <div class="pipeline-step" data-step="0">
+                        <div class="step-indicator"></div>
+                        <span>Document Upload</span>
+                    </div>
+                    <div class="pipeline-step" data-step="1">
+                        <div class="step-indicator"></div>
+                        <span>Text Chunking</span>
+                    </div>
+                    <div class="pipeline-step" data-step="2">
+                        <div class="step-indicator"></div>
+                        <span>Embedding Generation</span>
+                    </div>
+                    <div class="pipeline-step" data-step="3">
+                        <div class="step-indicator"></div>
+                        <span>Vector Storage</span>
+                    </div>
+                    <div class="pipeline-step" data-step="4">
+                        <div class="step-indicator"></div>
+                        <span>Query Processing</span>
+                    </div>
+                    <div class="pipeline-step" data-step="5">
+                        <div class="step-indicator"></div>
+                        <span>Semantic Retrieval</span>
+                    </div>
+                    <div class="pipeline-step" data-step="6">
+                        <div class="step-indicator"></div>
+                        <span>Context Assembly</span>
+                    </div>
+                    <div class="pipeline-step" data-step="7">
+                        <div class="step-indicator"></div>
+                        <span>Answer Generation</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Performance Metrics -->
+            <div class="metrics-section">
+                <h4>📈 Performance</h4>
+                <div class="metric-item">
+                    <span class="metric-label">Last Query Time:</span>
+                    <span class="metric-value" id="lastQueryTime">-</span>
+                </div>
+                <div class="metric-item">
+                    <span class="metric-label">Retrieved Chunks:</span>
+                    <span class="metric-value" id="retrievedChunks">-</span>
+                </div>
+                <div class="metric-item">
+                    <span class="metric-label">Avg Relevance:</span>
+                    <span class="metric-value" id="avgRelevance">-</span>
+                </div>
+            </div>
+
+            <!-- Tips Section -->
+            <div class="tips-section">
+                <h4>💡 Tips for Better Questions</h4>
+                <ul class="tips-list">
+                    <li>Be specific and clear</li>
+                    <li>Reference document topics</li>
+                    <li>Ask one question at a time</li>
+                    <li>Use keywords from documents</li>
+                </ul>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Processing Modal -->
+    <div class="modal hidden" id="processingModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Processing Your Question</h3>
+            </div>
+            <div class="modal-body">
+                <div class="processing-steps" id="processingSteps">
+                    <div class="processing-step">
+                        <div class="step-spinner"></div>
+                        <span class="step-text">Analyzing question...</span>
+                    </div>
+                    <div class="processing-step">
+                        <div class="step-spinner"></div>
+                        <span class="step-text">Searching documents...</span>
+                    </div>
+                    <div class="processing-step">
+                        <div class="step-spinner"></div>
+                        <span class="step-text">Generating answer...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
